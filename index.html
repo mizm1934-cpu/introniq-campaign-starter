@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<!-- campaign starter build 2026-12-27 github pages -->
+<html lang="en" data-build="2026-12-27-github">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introniq Campaign Starter</title>
+<meta name="description" content="Answer three short steps and get a plan summary built from your answers, then book a 15 minute intro call.">
+<link rel="icon" type="image/png" href="logo-header.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#1b5e20;
+    --green-hover:#144b19;
+    --ink:#20332a;
+    --muted:#68756c;
+    --muted-2:#78847b;
+    --border:#e8eee8;
+    --border-2:#dce5dc;
+    --offwhite:hsl(42,31%,98%);
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"DM Sans",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -80px, rgba(27,94,32,.08), rgba(27,94,32,0) 60%),
+      radial-gradient(700px 420px at -120px 30%, rgba(27,94,32,.05), rgba(27,94,32,0) 60%),
+      var(--offwhite);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+  .wrap{width:100%;max-width:880px;margin:0 auto;padding:0 20px}
+  header.site{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 0 6px;
+  }
+  header.site img.logo{height:44px;width:auto;display:block}
+  .topnote{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);text-align:right;
+  }
+  main{flex:1;width:100%}
+  .hero{padding:34px 0 8px;text-align:left}
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--green);margin-bottom:14px;
+  }
+  h1{
+    font-family:"Instrument Serif",serif;font-weight:400;
+    font-size:clamp(40px,6vw,58px);line-height:1.05;color:var(--ink);
+  }
+  .positioning{margin-top:18px;font-size:18px;line-height:1.55;color:var(--ink);max-width:640px}
+  .note{margin-top:12px;font-size:15px;line-height:1.55;color:var(--muted);max-width:640px}
+  .panel{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:28px;margin:26px 0 10px;
+    box-shadow:0 1px 2px rgba(32,51,42,.04);
+  }
+  .stepcount{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted-2);margin-bottom:10px;
+  }
+  h2{
+    font-family:"Instrument Serif",serif;font-weight:400;
+    font-size:clamp(26px,4vw,32px);line-height:1.15;color:var(--ink);
+  }
+  .subtitle{margin-top:8px;font-size:16px;color:var(--muted);line-height:1.5}
+  .goals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  @media (max-width:640px){.goals{grid-template-columns:1fr}}
+  .goal{
+    text-align:left;cursor:pointer;background:#fff;border:1px solid var(--border-2);
+    border-radius:14px;padding:16px 18px;font:inherit;color:var(--ink);
+    transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .goal:hover{border-color:var(--green)}
+  .goal.selected{border-color:var(--green);background:#f2f7f2;box-shadow:0 0 0 1px var(--green) inset}
+  .goal .glabel{font-family:"Instrument Serif",serif;font-size:20px;display:block}
+  .goal .gdesc{font-size:14px;color:var(--muted);line-height:1.45;display:block;margin-top:4px}
+  .turnkey{margin-top:20px;font-size:14px;line-height:1.55;color:var(--muted);border-top:1px solid var(--border);padding-top:16px}
+  .navrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px;flex-wrap:wrap}
+  .btn{
+    font:inherit;font-weight:600;font-size:16px;cursor:pointer;border-radius:999px;
+    padding:13px 26px;border:1px solid transparent;text-decoration:none;display:inline-block;
+  }
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover{background:var(--green-hover)}
+  .btn-primary:disabled{background:#b9c8ba;cursor:not-allowed}
+  .btn-ghost{background:transparent;color:var(--green);border-color:var(--border-2)}
+  .btn-ghost:hover{border-color:var(--green)}
+  .btn-quiet{background:transparent;color:var(--muted);border-color:transparent}
+  .btn-quiet:hover{color:var(--ink)}
+  .err{display:none;margin-top:14px;font-size:14px;color:#a3271b;line-height:1.5}
+  .err.show{display:block}
+  fieldset{border:0;margin-top:22px}
+  legend,.flabel{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:10px;display:block}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:640px){.checks{grid-template-columns:1fr}}
+  .check{
+    display:flex;align-items:center;gap:10px;border:1px solid var(--border-2);border-radius:12px;
+    padding:12px 14px;font-size:15px;cursor:pointer;background:#fff;
+  }
+  .check input{width:18px;height:18px;accent-color:var(--green);cursor:pointer}
+  textarea,select,input[type="text"],input[type="email"]{
+    width:100%;font:inherit;font-size:16px;color:var(--ink);
+    border:1px solid var(--border-2);border-radius:12px;padding:13px 14px;background:#fff;
+  }
+  textarea{min-height:96px;resize:vertical}
+  textarea:focus,select:focus,input:focus{outline:2px solid rgba(27,94,32,.35);border-color:var(--green)}
+  .field{margin-top:20px}
+  .field:first-of-type{margin-top:22px}
+  .helper{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
+  .badge{
+    display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--green);background:#eef4ee;border:1px solid var(--border);
+    border-radius:999px;padding:6px 12px;margin-bottom:14px;
+  }
+  .planline{margin-top:16px;font-size:18px;line-height:1.6}
+  .channelline,.successline{margin-top:14px;font-size:16px;line-height:1.6;color:var(--ink)}
+  .successline span{font-style:italic}
+  .closing{margin-top:18px;font-size:16px;line-height:1.6;color:var(--muted)}
+  .resultactions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;align-items:center}
+  .demo-zone{margin-top:26px}
+  .mock{
+    border:1px solid var(--border-2);border-radius:16px;overflow:hidden;background:#fff;
+    animation:mockIn .6s ease both;
+  }
+  @keyframes mockIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  .mock-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 18px;border-bottom:1px solid var(--border);
+  }
+  .mock-brand{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.22em;font-weight:500}
+  .mock-nav{font-size:12px;color:var(--muted);display:flex;gap:16px}
+  .mock-hero{position:relative;height:190px;overflow:hidden;background:var(--green)}
+  .mock-hero img{width:100%;height:100%;object-fit:cover;display:block;animation:heroZoom 14s ease-in-out infinite alternate}
+  @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+  .mock-hero .initial{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:"Instrument Serif",serif;font-size:84px;color:#fff;
+  }
+  .mock-hero .play{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .mock-hero .play::after{
+    content:"";border-left:16px solid var(--green);border-top:10px solid transparent;
+    border-bottom:10px solid transparent;margin-left:4px;
+  }
+  .mock-body{padding:20px 22px 22px}
+  .mock-kicker{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .mock-title{font-family:"Instrument Serif",serif;font-size:26px;line-height:1.2;margin-top:8px}
+  .mock-byline{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:13px;color:var(--muted)}
+  .mock-byline .avatar{
+    width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex:none;
+  }
+  .mock-desc{margin-top:12px;font-size:15px;line-height:1.55;color:var(--ink)}
+  .mock-extra{margin-top:16px}
+  .mock-lines span{display:block;height:9px;border-radius:5px;background:var(--border);margin-top:9px}
+  .mock-lines span:nth-child(2){width:82%}
+  .mock-lines span:nth-child(3){width:64%}
+  .mock-card{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:#fff}
+  .mock-card h4{font-size:16px;font-weight:600}
+  .mock-card p{font-size:14px;color:var(--muted);margin-top:5px;line-height:1.5}
+  .mock-card .cta{margin-top:10px;font-size:14px;font-weight:600;color:var(--green)}
+  .mock-rows{display:grid;gap:10px}
+  .mock-row{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--border);border-radius:12px;padding:13px 16px;font-size:14px}
+  .mock-row b{font-weight:600}
+  .mock-row span{color:var(--muted)}
+  .slots{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .slot{border:1px solid var(--border-2);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+  .datebadge{
+    display:inline-block;border:1px solid var(--border-2);border-radius:12px;padding:10px 16px;text-align:center;
+  }
+  .datebadge .d1{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.16em;color:var(--muted);display:block}
+  .datebadge .d2{font-family:"Instrument Serif",serif;font-size:22px;display:block;margin-top:2px}
+  .adunit{
+    margin-top:18px;border:1px solid var(--border-2);border-radius:14px;padding:14px;
+    display:flex;gap:14px;background:#fff;animation:pulseRing 2.6s ease-in-out infinite;
+  }
+  @keyframes pulseRing{0%,100%{box-shadow:0 0 0 0 rgba(27,94,32,.16)}50%{box-shadow:0 0 0 6px rgba(27,94,32,.05)}}
+  .adunit .adimg{width:86px;height:86px;border-radius:10px;object-fit:cover;flex:none;background:var(--green)}
+  .adunit .adinitial{
+    width:86px;height:86px;border-radius:10px;flex:none;background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-family:"Instrument Serif",serif;font-size:36px;
+  }
+  .adunit .adlabel{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
+  .adunit .adtitle{font-size:15px;font-weight:600;line-height:1.35;margin-top:3px}
+  .adunit .addesc{font-size:13px;color:var(--muted);line-height:1.45;margin-top:3px}
+  .adunit .addomain{font-size:12px;color:var(--green);margin-top:5px;font-weight:600}
+  .caption{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.55}
+  .actionline{margin-top:10px;font-size:14px;font-weight:600;color:var(--ink)}
+  footer.site{padding:30px 0 36px;margin-top:20px}
+  footer.site .footrow{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--border);padding-top:20px;flex-wrap:wrap}
+  footer.site img.logo{height:42px;width:auto;display:block}
+  footer.site .foot-note{font-size:13px;color:var(--muted)}
+  .hidden{display:none !important}
+  @media (prefers-reduced-motion: reduce){
+    .mock{animation:none}
+    .mock-hero img{animation:none}
+    .adunit{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <img class="logo" src="logo-header.png" alt="Introniq" height="44">
+    <div class="topnote">Media, measured after the click</div>
+  </header>
+</div>
+
+<main class="wrap">
+
+  <!-- STEP 1 : GOAL -->
+  <section id="screen-goal">
+    <div class="hero">
+      <div class="eyebrow">A better first conversation</div>
+      <h1>Start your campaign</h1>
+      <p class="positioning">Introniq is a hands on media partner. We run native, display, video, podcast, canvas, content hub and interactive campaigns, plus app promotion and email placements, that send qualified readers to content on your own site, optimized for what happens after the click.</p>
+      <p class="note">Answer three short steps and get a plan summary built from your answers, then book a 15 minute intro call.</p>
+    </div>
+    <div class="panel">
+      <div class="stepcount">Step 1 of 3</div>
+      <h2>What would you like your campaign to do?</h2>
+      <p class="subtitle">Choose the outcome that matters most right now.</p>
+      <div class="goals" id="goals"></div>
+      <p class="turnkey">Turnkey content production — interviews, writing, design and traffic — is also available for teams that need the content itself built.</p>
+      <p class="err" id="err-goal">Please choose the outcome that matters most right now.</p>
+      <div class="navrow">
+        <span></span>
+        <button class="btn btn-primary" id="to-discovery" type="button">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 : DISCOVERY -->
+  <section id="screen-discovery" class="hidden">
+    <div class="panel">
+      <div class="stepcount">Step 2 of 3</div>
+      <h2>A little context goes a long way.</h2>
+      <fieldset>
+        <legend>What channels are you using today?</legend>
+        <div class="checks" id="channels"></div>
+      </fieldset>
+      <div class="field">
+        <label class="flabel" for="success">What does success look like?</label>
+        <textarea id="success" placeholder="A short description is plenty."></textarea>
+      </div>
+      <div class="field">
+        <label class="flabel" for="budget">What budget range are you considering?</label>
+        <select id="budget">
+          <option value="">Choose a range</option>
+          <option>Under $5K</option>
+          <option>$5K to $15K</option>
+          <option>$15K to $50K</option>
+          <option>Over $50K</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="navrow">
+        <button class="btn btn-ghost" id="back-to-goal" type="button">Back</button>
+        <button class="btn btn-primary" id="to-contact" type="button">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 : CONTACT -->
+  <section id="screen-contact" class="hidden">
+    <div class="panel">
+      <div class="stepcount">Step 3 of 3</div>
+      <h2>Where should the readers land?</h2>
+      <p class="subtitle">Share a few details so the plan can be grounded in your business and content.</p>
+      <form id="contact-form" novalidate>
+        <div class="field">
+          <label class="flabel" for="firstName">First name</label>
+          <input type="text" id="firstName" autocomplete="given-name">
+        </div>
+        <div class="field">
+          <label class="flabel" for="company">Company</label>
+          <input type="text" id="company" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label class="flabel" for="email">Work email</label>
+          <input type="email" id="email" autocomplete="email">
+        </div>
+        <div class="field">
+          <label class="flabel" for="website">URL of the website or content page</label>
+          <input type="text" id="website" placeholder="introniq.ca/insights.html" inputmode="url">
+          <p class="helper">This is where the campaign will send qualified readers.</p>
+        </div>
+        <p class="err" id="err-contact"></p>
+        <div class="navrow">
+          <button class="btn btn-ghost" id="back-to-discovery" type="button">Back</button>
+          <button class="btn btn-primary" id="submit-btn" type="submit">Build my plan</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="screen-result" class="hidden">
+    <div class="panel">
+      <span class="badge">Your plan is ready</span>
+      <h2>A campaign built around what happens next.</h2>
+      <p class="planline" id="plan-line"></p>
+      <p class="channelline" id="channel-line"></p>
+      <p class="successline hidden" id="success-line">Your definition of success: <span id="success-text"></span></p>
+      <p class="closing">The team brings 20 years of media experience. The next step is a 15 minute intro call.</p>
+      <div class="resultactions">
+        <a class="btn btn-primary" href="https://cal.com/michaelmiziolek/introniq-intro-call" target="_blank" rel="noopener">Book your 15 minute intro call</a>
+        <button class="btn btn-ghost" id="toggle-demo" type="button">See how it could look</button>
+        <button class="btn btn-quiet" id="start-over" type="button">Start over</button>
+      </div>
+      <div class="demo-zone hidden" id="demo-zone"></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="wrap">
+  <footer class="site">
+    <div class="footrow">
+      <img class="logo" src="logo-header.png" alt="Introniq" height="42">
+      <div class="foot-note">Media, measured after the click</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var GOALS = [
+    { id:"audience", label:"Audience growth", desc:"Qualified traffic to your content",
+      action:"qualified readers arriving on the content and taking the next step, such as a download, a signup or a consultation request",
+      accent:"#46684b", accentBg:"#e8efe8", brand:"STORIES", nav:["Discover","Topics"], kicker:"FEATURED STORY",
+      byline:"Editorial desk", bylineNote:"5 min read", kind:"article" },
+    { id:"recruitment", label:"Recruitment", desc:"Geo targeted hiring for open roles",
+      action:"qualified candidates reaching the careers page and applying, geo targeted around the workplace",
+      accent:"#496b62", accentBg:"#e8f0ed", brand:"CAREERS", nav:["Teams","Open roles"], kicker:"OPPORTUNITIES",
+      byline:"People team", bylineNote:"Current openings", kind:"careers" },
+    { id:"events", label:"Events", desc:"Promotion that fills seats",
+      action:"registrations from people in the event area",
+      accent:"#936a36", accentBg:"#f4eee3", brand:"EVENTS", nav:["Calendar","Details"], kicker:"UPCOMING EVENT",
+      byline:"Event team", bylineNote:"Event information", kind:"event" },
+    { id:"engagement", label:"Content engagement", desc:"Readers who spend real time with your content",
+      action:"time spent and scroll depth on their own content",
+      accent:"#416a67", accentBg:"#e7f0ee", brand:"MEDIA", nav:["Watch","Episodes"], kicker:"FEATURED EPISODE",
+      byline:"Media team", bylineNote:"On demand", kind:"media" },
+    { id:"consultations", label:"Consultations and enquiries", desc:"Enquiries and consultation bookings for legal and professional services",
+      action:"an enquiry sent or a consultation booked",
+      accent:"#55704c", accentBg:"#edf2e9", brand:"SERVICES", nav:["Services","Contact"], kicker:"HOW WE CAN HELP",
+      byline:"Client services", bylineNote:"Consultation options", kind:"services" },
+    { id:"appointments", label:"Appointments and memberships", desc:"Appointments and memberships for healthcare and wellness",
+      action:"an appointment booked or a membership started",
+      accent:"#42756b", accentBg:"#e8f2ef", brand:"BOOKING", nav:["Appointments","Membership"], kicker:"FIND A TIME",
+      byline:"Member services", bylineNote:"Appointments and plans", kind:"booking" },
+    { id:"applications", label:"Applications and enrolments", desc:"Applications and enrolments across banking, lending, investing, insurance and education",
+      action:"an application or enrolment completed",
+      accent:"#496b8a", accentBg:"#edf2f7", brand:"PROGRAMS", nav:["Programs","Eligibility"], kicker:"GET STARTED",
+      byline:"Program team", bylineNote:"Application guide", kind:"program" },
+    { id:"downloads", label:"Downloads, demos and viewings", desc:"Technology report downloads, software demos, real estate viewings and travel enquiries",
+      action:"the download, demo request or viewing booked",
+      accent:"#836342", accentBg:"#f3eee8", brand:"RESOURCES", nav:["Resources","Request a demo"], kicker:"EXPLORE YOUR NEXT STEP",
+      byline:"Resource team", bylineNote:"Guides and experiences", kind:"resource" }
+  ];
+
+  var CHANNELS = ["Meta ads","Google ads","Organic social","PR","Influencer campaigns","Programmatic","Nothing yet"];
+  var SUBMIT_ENDPOINT = "https://formsubmit.co/ajax/mike@introniq.ca";
+
+  var state = { goal:null };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var screens = { goal:$("screen-goal"), discovery:$("screen-discovery"), contact:$("screen-contact"), result:$("screen-result") };
+
+  function show(name){
+    Object.keys(screens).forEach(function(k){ screens[k].classList.toggle("hidden", k !== name); });
+    window.scrollTo({ top:0, behavior:"smooth" });
+  }
+
+  // Build goal cards
+  var goalsEl = $("goals");
+  GOALS.forEach(function(g){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "goal";
+    b.dataset.goalId = g.id;
+    b.innerHTML = '<span class="glabel"></span><span class="gdesc"></span>';
+    b.querySelector(".glabel").textContent = g.label;
+    b.querySelector(".gdesc").textContent = g.desc;
+    b.addEventListener("click", function(){
+      state.goal = g;
+      goalsEl.querySelectorAll(".goal").forEach(function(x){ x.classList.toggle("selected", x === b); });
+      $("err-goal").classList.remove("show");
+    });
+    goalsEl.appendChild(b);
+  });
+
+  // Build channel checkboxes. "Nothing yet" is exclusive, matching its meaning.
+  var channelsEl = $("channels");
+  CHANNELS.forEach(function(c){
+    var lab = document.createElement("label");
+    lab.className = "check";
+    var input = document.createElement("input");
+    input.type = "checkbox";
+    input.value = c;
+    input.addEventListener("change", function(){
+      if(!input.checked) return;
+      channelsEl.querySelectorAll("input").forEach(function(other){
+        if(other === input) return;
+        if(c === "Nothing yet" || other.value === "Nothing yet") other.checked = false;
+      });
+    });
+    lab.appendChild(input);
+    lab.appendChild(document.createTextNode(c));
+    channelsEl.appendChild(lab);
+  });
+
+  function selectedChannels(){
+    var out = [];
+    channelsEl.querySelectorAll("input:checked").forEach(function(i){ out.push(i.value); });
+    return out;
+  }
+
+  function normalizeUrl(raw){
+    var v = (raw || "").trim();
+    if(!v) return "";
+    if(!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(v)) v = "https://" + v;
+    return v;
+  }
+
+  function domainOf(url){
+    try { return new URL(url).hostname.replace(/^www\./,""); } catch(e){ return url; }
+  }
+
+  // Navigation
+  $("to-discovery").addEventListener("click", function(){
+    if(!state.goal){ $("err-goal").classList.add("show"); return; }
+    show("discovery");
+  });
+  $("back-to-goal").addEventListener("click", function(){ show("goal"); });
+  $("to-contact").addEventListener("click", function(){ show("contact"); });
+  $("back-to-discovery").addEventListener("click", function(){ show("discovery"); });
+
+  $("start-over").addEventListener("click", function(){
+    state.goal = null;
+    goalsEl.querySelectorAll(".goal").forEach(function(x){ x.classList.remove("selected"); });
+    channelsEl.querySelectorAll("input").forEach(function(i){ i.checked = false; });
+    $("success").value = "";
+    $("budget").value = "";
+    $("contact-form").reset();
+    $("demo-zone").classList.add("hidden");
+    $("demo-zone").innerHTML = "";
+    $("toggle-demo").textContent = "See how it could look";
+    show("goal");
+  });
+
+  // Submission and result
+  $("contact-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var firstName = $("firstName").value.trim();
+    var company = $("company").value.trim();
+    var email = $("email").value.trim();
+    var websiteRaw = $("website").value.trim();
+    var err = $("err-contact");
+
+    if(!firstName || !company || !email || !websiteRaw){
+      err.textContent = "Please fill in every field so the plan can be grounded in your business and content.";
+      err.classList.add("show");
+      return;
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      err.textContent = "Please enter a work email that looks complete, for example name@company.ca.";
+      err.classList.add("show");
+      return;
+    }
+    err.classList.remove("show");
+
+    var website = normalizeUrl(websiteRaw);
+    var channels = selectedChannels();
+    var successText = $("success").value.trim();
+    var budget = $("budget").value;
+    var btn = $("submit-btn");
+    btn.disabled = true;
+    btn.textContent = "Saving your answers…";
+
+    var payload = {
+      _subject: "New Campaign Starter plan request from " + company,
+      _template: "table",
+      _captcha: "false",
+      "First name": firstName,
+      "Company": company,
+      "Work email": email,
+      "Destination URL": website,
+      "Goal": state.goal ? state.goal.label : "",
+      "Channels in use today": channels.length ? channels.join(", ") : "None selected",
+      "What success looks like": successText || "Not provided",
+      "Budget range": budget || "Not provided"
+    };
+
+    function finish(){
+      btn.disabled = false;
+      btn.textContent = "Build my plan";
+      renderResult({ firstName:firstName, company:company, website:website, channels:channels, successText:successText });
+    }
+
+    fetch(SUBMIT_ENDPOINT, {
+      method:"POST",
+      headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+      body: JSON.stringify(payload)
+    }).then(function(){ finish(); }).catch(function(){ finish(); });
+  });
+
+  function joinList(items){
+    if(items.length <= 1) return items.join("");
+    return items.slice(0,-1).join(", ") + " and " + items[items.length-1];
+  }
+
+  function renderResult(ctx){
+    var g = state.goal;
+    $("plan-line").textContent = "For " + g.label + ", we’d send qualified readers to " + ctx.website + " and optimize for " + g.action + ".";
+    var cl = $("channel-line");
+    if(ctx.channels.indexOf("Nothing yet") !== -1){
+      cl.textContent = "You’re not running any of these channels yet, so we can start with a clear view of the opportunity.";
+    } else if(ctx.channels.length){
+      cl.textContent = "We’ll take your current mix of " + joinList(ctx.channels) + " into account.";
+    } else {
+      cl.textContent = "We’ll start with a clear view of the channels already in place.";
+    }
+    if(ctx.successText){
+      $("success-text").textContent = "“" + ctx.successText + "”";
+      $("success-line").classList.remove("hidden");
+    } else {
+      $("success-line").classList.add("hidden");
+    }
+    show("result");
+    buildDemo(ctx);
+  }
+
+  // Demo mock
+  var demoCtx = null;
+  $("toggle-demo").addEventListener("click", function(){
+    var zone = $("demo-zone");
+    var opening = zone.classList.contains("hidden");
+    zone.classList.toggle("hidden");
+    $("toggle-demo").textContent = opening ? "Hide the preview" : "See how it could look";
+    if(opening) zone.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  });
+
+  function buildDemo(ctx){
+    demoCtx = ctx;
+    renderMock({ title: ctx.company, description:"", image:"" });
+    fetchMeta(ctx.website).then(function(meta){
+      if(!demoCtx || demoCtx.website !== ctx.website) return;
+      renderMock({
+        title: meta.title || ctx.company,
+        description: meta.description || "",
+        image: meta.image || ""
+      });
+    });
+  }
+
+  function fetchMeta(url){
+    var relay = "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
+    var timeout = new Promise(function(res){ setTimeout(function(){ res(null); }, 6000); });
+    var work = fetch(relay).then(function(r){ return r.ok ? r.text() : null; }).then(function(html){
+      if(!html) return null;
+      var doc = new DOMParser().parseFromString(html, "text/html");
+      function metaContent(sel){
+        var el = doc.querySelector(sel);
+        return el ? (el.getAttribute("content") || "").trim() : "";
+      }
+      var title = (doc.title || "").trim() || metaContent('meta[property="og:title"]');
+      var description = metaContent('meta[property="og:description"]') || metaContent('meta[name="description"]');
+      var image = metaContent('meta[property="og:image"]');
+      if(image && image.charAt(0) === "/"){
+        try { image = new URL(image, url).href; } catch(e){ image = ""; }
+      }
+      return { title:title, description:description, image:image };
+    }).catch(function(){ return null; });
+    return Promise.race([work, timeout]).then(function(m){ return m || { title:"", description:"", image:"" }; });
+  }
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text != null) n.textContent = text;
+    return n;
+  }
+
+  function renderMock(meta){
+    var g = state.goal;
+    var ctx = demoCtx;
+    if(!g || !ctx) return;
+    var zone = $("demo-zone");
+    zone.innerHTML = "";
+
+    var mock = el("div","mock");
+    mock.style.background = "#fff";
+
+    var head = el("div","mock-head");
+    head.style.background = g.accentBg;
+    var brand = el("div","mock-brand", g.brand);
+    brand.style.color = g.accent;
+    var nav = el("div","mock-nav");
+    g.nav.forEach(function(n){ nav.appendChild(el("span", null, n)); });
+    head.appendChild(brand); head.appendChild(nav);
+    mock.appendChild(head);
+
+    var hero = el("div","mock-hero");
+    hero.style.background = "var(--green)";
+    if(meta.image){
+      var img = document.createElement("img");
+      img.src = meta.image;
+      img.alt = "";
+      img.addEventListener("error", function(){
+        hero.innerHTML = "";
+        var ini = el("div","initial", (ctx.company || "I").charAt(0).toUpperCase());
+        hero.appendChild(ini);
+        if(g.kind === "media") hero.appendChild(el("div","play"));
+      });
+      hero.appendChild(img);
+    } else {
+      hero.appendChild(el("div","initial", (ctx.company || "I").charAt(0).toUpperCase()));
+    }
+    if(g.kind === "media") hero.appendChild(el("div","play"));
+    mock.appendChild(hero);
+
+    var body = el("div","mock-body");
+    var kicker = el("div","mock-kicker", g.kicker);
+    kicker.style.color = g.accent;
+    body.appendChild(kicker);
+    body.appendChild(el("div","mock-title", meta.title || ctx.company));
+
+    var byline = el("div","mock-byline");
+    var avatar = el("div","avatar", (g.byline || "I").charAt(0));
+    avatar.style.background = g.accent;
+    byline.appendChild(avatar);
+    byline.appendChild(el("span", null, g.byline + " · " + g.bylineNote));
+    body.appendChild(byline);
+
+    if(meta.description) body.appendChild(el("p","mock-desc", meta.description));
+
+    var extra = el("div","mock-extra");
+    extra.appendChild(extraFor(g));
+    body.appendChild(extra);
+
+    // Sponsored unit
+    var ad = el("div","adunit");
+    if(meta.image){
+      var adimg = document.createElement("img");
+      adimg.className = "adimg";
+      adimg.src = meta.image;
+      adimg.alt = "";
+      adimg.addEventListener("error", function(){
+        var ini = el("div","adinitial", (ctx.company || "I").charAt(0).toUpperCase());
+        ad.replaceChild(ini, adimg);
+      });
+      ad.appendChild(adimg);
+    } else {
+      ad.appendChild(el("div","adinitial", (ctx.company || "I").charAt(0).toUpperCase()));
+    }
+    var adText = el("div");
+    adText.appendChild(el("div","adlabel","Sponsored"));
+    adText.appendChild(el("div","adtitle", meta.title || ctx.company));
+    if(meta.description) adText.appendChild(el("div","addesc", meta.description));
+    adText.appendChild(el("div","addomain", domainOf(ctx.website)));
+    ad.appendChild(adText);
+    body.appendChild(ad);
+
+    body.appendChild(el("p","caption","Illustrative preview. Your unit would run in premium publisher environments and send readers to this page on your own site."));
+    body.appendChild(el("p","actionline","Post-click action: " + g.action + "."));
+    mock.appendChild(body);
+    zone.appendChild(mock);
+  }
+
+  function extraFor(g){
+    var wrap = document.createElement("div");
+    function card(title, text, cta){
+      var c = el("div","mock-card");
+      c.appendChild(el("h4", null, title));
+      if(text) c.appendChild(el("p", null, text));
+      if(cta) c.appendChild(el("div","cta", cta));
+      return c;
+    }
+    function rows(list){
+      var r = el("div","mock-rows");
+      list.forEach(function(pair){
+        var row = el("div","mock-row");
+        row.appendChild(el("b", null, pair[0]));
+        row.appendChild(el("span", null, pair[1]));
+        r.appendChild(row);
+      });
+      return r;
+    }
+    switch(g.kind){
+      case "article": {
+        var cont = el("p","mock-desc","Continue reading the full story");
+        var lines = el("div","mock-lines");
+        lines.appendChild(el("span")); lines.appendChild(el("span")); lines.appendChild(el("span"));
+        wrap.appendChild(cont); wrap.appendChild(lines);
+        break;
+      }
+      case "careers": {
+        wrap.appendChild(rows([["Available position","Full-time · Your location"],["Join the team","See current opportunities"]]));
+        var h = el("p","helper","Open roles · Explore opportunities");
+        h.style.marginBottom = "10px";
+        wrap.insertBefore(h, wrap.firstChild);
+        break;
+      }
+      case "event": {
+        var badge = el("div","datebadge");
+        badge.appendChild(el("span","d1","DATE"));
+        badge.appendChild(el("span","d2","TBD"));
+        wrap.appendChild(badge);
+        var d = card("Event details","Time and location information","Registration open");
+        d.style.marginTop = "14px";
+        wrap.appendChild(d);
+        break;
+      }
+      case "media": {
+        wrap.appendChild(rows([["Episode 01 · Featured conversation","12 min"],["Episode 02 · More from this series","18 min"]]));
+        var h2 = el("p","helper","Episodes · Listen or watch");
+        h2.style.marginBottom = "10px";
+        wrap.insertBefore(h2, wrap.firstChild);
+        break;
+      }
+      case "services": {
+        wrap.appendChild(card("Talk with a specialist","Choose a consultation that fits your needs.","Request a consultation"));
+        break;
+      }
+      case "booking": {
+        var c = card("Available times","Choose a visit", null);
+        var slots = el("div","slots");
+        ["9:30","11:00","2:15"].forEach(function(s){ slots.appendChild(el("span","slot", s)); });
+        c.appendChild(slots);
+        var more = el("div","cta","Explore membership options");
+        c.appendChild(more);
+        wrap.appendChild(c);
+        break;
+      }
+      case "program": {
+        wrap.appendChild(card("Application steps","What to expect: Review the program. Prepare your details. Submit your application.", null));
+        break;
+      }
+      case "resource": {
+        wrap.appendChild(card("Explore the resource","Get the guide or choose a personalized walkthrough.","Get the resource"));
+        break;
+      }
+    }
+    return wrap;
+  }
+})();
+</script>
+</body>
+</html>
