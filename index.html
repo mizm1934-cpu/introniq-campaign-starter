@@ -377,7 +377,7 @@
   ];
 
   var CHANNELS = ["Meta ads","Google ads","Organic social","PR","Influencer campaigns","Programmatic","Nothing yet"];
-  var SUBMIT_ENDPOINT = "https://formsubmit.co/ajax/mike@introniq.ca";
+  var SUBMIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbzwbT37ZPE-n6KaFDi2R5wm6-SkhGoplolSnkWNfQFjfwnzfiQGC8sNL9gWIH4EaXG2TQ/exec";
 
   var state = { goal:null };
 
@@ -518,7 +518,8 @@
 
     fetch(SUBMIT_ENDPOINT, {
       method:"POST",
-      headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+      mode:"no-cors",
+      headers:{ "Content-Type":"text/plain;charset=UTF-8" },
       body: JSON.stringify(payload)
     }).then(function(){ finish(); }).catch(function(){ finish(); });
   });
