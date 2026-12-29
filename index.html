@@ -106,7 +106,7 @@
     padding:12px 14px;font-size:15px;cursor:pointer;background:#fff;
   }
   .check input{width:18px;height:18px;accent-color:var(--green);cursor:pointer}
-  textarea,select,input[type="text"],input[type="email"]{
+  textarea,select,input[type="text"],input[type="email"],input[type="tel"]{
     width:100%;font:inherit;font-size:16px;color:var(--ink);
     border:1px solid var(--border-2);border-radius:12px;padding:13px 14px;background:#fff;
   }
@@ -326,6 +326,52 @@
     </div>
   </section>
 
+  <!-- SHORT FORM (VARIANT B) -->
+  <section id="screen-short" class="hidden">
+    <div class="hero">
+      <div class="eyebrow">A better first conversation</div>
+      <h1>Start your campaign</h1>
+      <p class="positioning">Introniq is a hands on media partner. Share three details and we will start the conversation.</p>
+      <p class="note">One short form, then a 15 minute intro call.</p>
+    </div>
+    <div class="panel">
+      <h2>Where can we reach you?</h2>
+      <p class="subtitle">Tell us who you are and how to get in touch. We will take it from there.</p>
+      <form id="short-form" novalidate>
+        <div class="field">
+          <label class="flabel" for="b-name">Full name</label>
+          <input type="text" id="b-name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label class="flabel" for="b-phone">Phone</label>
+          <input type="tel" id="b-phone" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label class="flabel" for="b-email">Email</label>
+          <input type="email" id="b-email" autocomplete="email">
+        </div>
+        <p class="err" id="err-short"></p>
+        <div class="navrow">
+          <span></span>
+          <button class="btn btn-primary" id="b-submit" type="submit">Start the conversation</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- SHORT FORM DONE (VARIANT B) -->
+  <section id="screen-short-done" class="hidden">
+    <div class="panel">
+      <span class="badge">Request received</span>
+      <h2>Thanks for getting in touch.</h2>
+      <p class="planline" id="b-done-line"></p>
+      <p class="closing">Prefer to pick a time right now? Book your intro call and choose a slot that suits you.</p>
+      <div class="resultactions">
+        <a class="btn btn-primary" href="https://cal.com/michaelmiziolek/introniq-intro-call" target="_blank" rel="noopener">Book your 15 minute intro call</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <div class="wrap">
@@ -381,13 +427,35 @@
 
   var state = { goal:null };
 
+  // A/B intake test. Each visitor is assigned variant A (the full three step
+  // flow) or variant B (the short form) by a fair coin flip, stored so the
+  // variant survives reloads. Preview overrides: ?v=a or ?v=b, also stored.
+  var variant = "a";
+  try {
+    var vMatch = /[?&]v=([ab])(?=&|$)/i.exec(window.location.search || "");
+    if(vMatch){
+      variant = vMatch[1].toLowerCase();
+      window.localStorage.setItem("iq_variant", variant);
+    } else {
+      var storedVariant = window.localStorage.getItem("iq_variant");
+      if(storedVariant === "a" || storedVariant === "b"){
+        variant = storedVariant;
+      } else {
+        variant = Math.random() < 0.5 ? "a" : "b";
+        window.localStorage.setItem("iq_variant", variant);
+      }
+    }
+  } catch(e) { variant = "a"; }
+
   var $ = function(id){ return document.getElementById(id); };
-  var screens = { goal:$("screen-goal"), discovery:$("screen-discovery"), contact:$("screen-contact"), result:$("screen-result") };
+  var screens = { goal:$("screen-goal"), discovery:$("screen-discovery"), contact:$("screen-contact"), result:$("screen-result"), short:$("screen-short"), shortDone:$("screen-short-done") };
 
   function show(name){
     Object.keys(screens).forEach(function(k){ screens[k].classList.toggle("hidden", k !== name); });
     window.scrollTo({ top:0, behavior:"smooth" });
   }
+
+  if(variant === "b") show("short");
 
   // Build goal cards
   var goalsEl = $("goals");
@@ -507,13 +575,69 @@
       "Goal": state.goal ? state.goal.label : "",
       "Channels in use today": channels.length ? channels.join(", ") : "None selected",
       "What success looks like": successText || "Not provided",
-      "Budget range": budget || "Not provided"
+      "Budget range": budget || "Not provided",
+      "Form variant": "A full"
     };
 
     function finish(){
       btn.disabled = false;
       btn.textContent = "Build my plan";
       renderResult({ firstName:firstName, company:company, website:website, channels:channels, successText:successText });
+    }
+
+    fetch(SUBMIT_ENDPOINT, {
+      method:"POST",
+      mode:"no-cors",
+      headers:{ "Content-Type":"text/plain;charset=UTF-8" },
+      body: JSON.stringify(payload)
+    }).then(function(){ finish(); }).catch(function(){ finish(); });
+  });
+
+  // Short form submission (variant B)
+  $("short-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = $("b-name").value.trim();
+    var phone = $("b-phone").value.trim();
+    var email = $("b-email").value.trim();
+    var err = $("err-short");
+
+    if(!name){
+      err.textContent = "Please tell us your full name.";
+      err.classList.add("show");
+      return;
+    }
+    if(phone.replace(/\D/g, "").length < 7){
+      err.textContent = "Please enter a phone number with at least seven digits.";
+      err.classList.add("show");
+      return;
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      err.textContent = "Please enter an email that looks complete, for example name@company.ca.";
+      err.classList.add("show");
+      return;
+    }
+    err.classList.remove("show");
+
+    var btn = $("b-submit");
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+
+    var payload = {
+      _subject: "New Campaign Starter short form request from " + name,
+      _template: "table",
+      _captcha: "false",
+      _replyto: email,
+      "Name": name,
+      "Phone": phone,
+      "Work email": email,
+      "Form variant": "B short"
+    };
+
+    function finish(){
+      btn.disabled = false;
+      btn.textContent = "Start the conversation";
+      $("b-done-line").textContent = "Thanks, " + name.split(" ")[0] + ". The team will reach out shortly to set up your intro call.";
+      show("shortDone");
     }
 
     fetch(SUBMIT_ENDPOINT, {
